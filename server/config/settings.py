@@ -69,11 +69,13 @@ INSTALLED_APPS = [
     'rest_framework_simplejwt',
     'django_filters',
     'drf_spectacular',
+    'corsheaders'
 ]
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
     'whitenoise.middleware.WhiteNoiseMiddleware',
+    'corsheaders.middleware.CorsMiddleware',
     'apps.common.middleware.StrictCorsMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
@@ -207,13 +209,13 @@ MEDIA_ROOT = BASE_DIR / 'media'
 # The SPA may be deployed independently. Keep this list explicit; an empty
 # value means same-origin requests only.
 CORS_ALLOWED_ORIGINS = [
-    origin.strip() for origin in config('CORS_ALLOWED_ORIGINS', default='').split(',')
-    if origin.strip()
+    "http://127.0.0.1:5501",
+    "http://localhost:5501",
 ]
-CSRF_TRUSTED_ORIGINS = [
-    origin.strip() for origin in config('CSRF_TRUSTED_ORIGINS', default='').split(',')
-    if origin.strip()
-]
+# CSRF_TRUSTED_ORIGINS = [
+#     origin.strip() for origin in config('CSRF_TRUSTED_ORIGINS', default='').split(',')
+#     if origin.strip()
+# ]
 
 
 # Email
